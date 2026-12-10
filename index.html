@@ -3,59 +3,71 @@
   ============================================================
   HOW TO EDIT THIS SITE
   ------------------------------------------------------------
-  - Anything in [square brackets] is placeholder text. Replace it.
-  - Search for "EDIT" to jump to every spot you'll want to change.
-  - To add another project / publication / award, copy one whole
-    block (from its opening tag to its closing tag) and paste it
-    right below. To remove one, delete the whole block.
-  - Colors and fonts live in the :root section of <style> below.
-  - Your CV: upload a file named cv.pdf to the repo (same folder
-    as this file) and the "CV" link will work automatically.
-  - Your photo: upload photo.jpg to the repo, then find
-    "PHOTO" below and follow the one-line instruction.
+  - Search for "EDIT" to jump to every spot you may want to change.
+  - Search for "CHECK" for details I inferred — verify dates,
+    titles, and lab descriptions before this goes live.
+  - To add an entry, copy one whole block (opening tag to
+    closing tag) and paste it below. To remove one, delete it.
+  - Colors, fonts and spacing live in :root inside <style>.
+  - CV: upload cv.pdf next to this file and the CV link works.
+  - Photo: upload photo.jpg, then find "PHOTO" below.
   ============================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- EDIT: browser-tab title and search-engine description -->
   <title>Ian Park</title>
-  <meta name="description" content="Ian Park — Harvard College. Research in antibody and protein engineering.">
+  <meta name="description" content="Ian Park — Harvard College. Antibody and protein engineering at the intersection of immunology and structural biology.">
+  <meta name="author" content="Ian Park">
+  <link rel="canonical" href="https://iansjpark.github.io/">
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ian Park">
+  <meta property="og:description" content="Harvard College — antibody and protein engineering, immunology, structural biology.">
+  <meta property="og:url" content="https://iansjpark.github.io/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    /* ---------- THEME: change colors & fonts here ---------- */
+    /* ---------- THEME ---------- */
     :root {
       --bg: #fbfaf7;
       --surface: #ffffff;
+      --surface-2: #f5f3ee;
       --text: #1d1d1b;
       --muted: #6b6a66;
+      --faint: #92908a;
       --line: #e7e4dd;
       --accent: #2f5d50;          /* deep green — try #3b4f8f (navy) or #8a3b2e (brick) */
       --accent-soft: #e8efec;
       --serif: "Fraunces", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --max: 760px;
+      --max: 780px;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(29,29,27,.04), 0 8px 24px -16px rgba(29,29,27,.18);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141513;
-        --surface: #1b1c1a;
-        --text: #ecebe6;
-        --muted: #9d9b94;
-        --line: #2c2d2a;
+        --bg: #131412;
+        --surface: #1a1b19;
+        --surface-2: #202220;
+        --text: #eceae4;
+        --muted: #a2a098;
+        --faint: #807e77;
+        --line: #2b2d29;
         --accent: #8cc2ae;
-        --accent-soft: #1f2b27;
+        --accent-soft: #1e2b26;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
       }
     }
 
     /* ---------- Base ---------- */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -63,199 +75,435 @@
       font-size: 17px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    .skip {
+      position: absolute; left: -9999px;
+      background: var(--accent); color: var(--bg);
+      padding: 10px 16px; border-radius: 0 0 8px 0; z-index: 100;
+    }
+    .skip:focus { left: 0; top: 0; }
 
     /* ---------- Nav ---------- */
     nav {
-      position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s ease;
     }
+    nav.scrolled { border-bottom-color: var(--line); }
     nav .wrap {
       display: flex; justify-content: space-between; align-items: center;
-      height: 58px;
+      height: 60px; gap: 16px;
     }
-    nav .brand { font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); }
-    nav ul { list-style: none; display: flex; gap: 22px; }
-    nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    nav .brand {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 20, "WONK" 1;
+      font-weight: 600; font-size: 18px; color: var(--text);
+      letter-spacing: -0.01em; white-space: nowrap;
+    }
+    nav .brand:hover { text-decoration: none; color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul a {
+      color: var(--muted); font-size: 14px; font-weight: 500;
+      position: relative; padding: 4px 0;
+      transition: color .15s ease;
+    }
+    nav ul a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1.5px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .22s ease;
+    }
     nav ul a:hover { color: var(--text); text-decoration: none; }
+    nav ul a.active { color: var(--accent); }
+    nav ul a.active::after { transform: scaleX(1); }
 
     /* ---------- Hero ---------- */
-    header.hero { padding: 88px 0 56px; }
-    .hero-row { display: flex; gap: 36px; align-items: center; }
+    header.hero { padding: 92px 0 60px; }
+    .hero-row { display: flex; gap: 38px; align-items: center; }
     .avatar {
-      flex: none; width: 128px; height: 128px; border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
+      flex: none; width: 132px; height: 132px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
       display: grid; place-items: center;
-      font-family: var(--serif); font-size: 44px; font-weight: 500;
-      overflow: hidden; border: 1px solid var(--line);
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 30, "WONK" 1;
+      font-size: 44px; font-weight: 500; letter-spacing: .02em;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px var(--line), var(--shadow);
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     h1 {
-      font-family: var(--serif); font-weight: 500;
-      font-size: clamp(38px, 6vw, 54px); line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 24, "WONK" 1;
+      font-weight: 500;
+      font-size: clamp(40px, 6.5vw, 58px); line-height: 1.04;
+      letter-spacing: -0.025em;
     }
-    .tagline { color: var(--muted); font-size: 18px; margin-top: 10px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tagline { color: var(--muted); font-size: 18px; margin-top: 12px; max-width: 46ch; }
+    .tagline .sep { color: var(--line); margin: 0 2px; }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
     .links a {
       font-size: 14px; font-weight: 500;
-      padding: 7px 14px; border-radius: 999px;
+      padding: 7px 15px; border-radius: 999px;
       border: 1px solid var(--line); color: var(--text);
       background: var(--surface);
-      transition: border-color .15s, color .15s;
+      transition: border-color .15s, color .15s, transform .15s;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .links a:hover {
+      border-color: var(--accent); color: var(--accent);
+      text-decoration: none; transform: translateY(-1px);
+    }
     .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-    .links a.primary:hover { opacity: .9; color: var(--bg); }
+    .links a.primary:hover { color: var(--bg); opacity: .9; }
 
     /* ---------- Sections ---------- */
-    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    section { padding: 54px 0; border-top: 1px solid var(--line); }
     h2 {
-      font-family: var(--sans); font-size: 13px; font-weight: 600;
-      letter-spacing: .12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 26px;
+      font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
     }
-    .about p + p { margin-top: 14px; }
+    h2::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--line), transparent);
+    }
+    .about p { max-width: 64ch; }
+    .about p + p { margin-top: 15px; }
+    .lede { font-size: 18.5px; }
 
-    /* Research / project entries */
-    .entry { display: grid; grid-template-columns: 1fr; gap: 6px; }
-    .entry + .entry { margin-top: 34px; }
-    .entry h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; }
-    .meta { color: var(--muted); font-size: 14.5px; }
-    .entry p { margin-top: 4px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    /* Research entries */
+    .entry + .entry { margin-top: 38px; padding-top: 38px; border-top: 1px dashed var(--line); }
+    .entry h3 {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 20, "WONK" 1;
+      font-weight: 500; font-size: 22px; line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .meta { color: var(--muted); font-size: 14.5px; margin-top: 5px; }
+    .meta .where { color: var(--text); font-weight: 500; }
+    .entry p { margin-top: 10px; max-width: 64ch; }
+    .entry p + p { margin-top: 9px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tags span {
       font-size: 12.5px; font-weight: 500;
       background: var(--accent-soft); color: var(--accent);
-      padding: 3px 10px; border-radius: 999px;
+      padding: 3px 11px; border-radius: 999px;
     }
-    .figure {
-      margin-top: 14px; border: 1px solid var(--line); border-radius: 10px;
-      overflow: hidden; background: var(--surface);
+
+    /* Project cards */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
-    .figure img { display: block; width: 100%; }
-    .figure figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 14px; }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent-soft); }
+    .card h3 {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 20, "WONK" 1;
+      font-weight: 500; font-size: 19px; line-height: 1.3;
+    }
+    .card .meta { font-size: 13.5px; }
+    .card p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; }
+    .card .tags span { font-size: 12px; }
 
     /* Lists: publications, awards */
     .list { list-style: none; }
-    .list li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 12px 0; }
+    .list li { display: grid; grid-template-columns: 62px 1fr; gap: 18px; padding: 14px 0; }
     .list li + li { border-top: 1px dashed var(--line); }
-    .list .year { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .list .year {
+      color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums;
+      padding-top: 2px; letter-spacing: .02em;
+    }
     .list .title { font-weight: 500; }
-    .list .sub { color: var(--muted); font-size: 14.5px; }
+    .list .sub { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
     .me { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
     /* ---------- Footer ---------- */
-    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 44px 0 64px; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; }
+    }
+
     /* ---------- Mobile ---------- */
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       body { font-size: 16px; }
       nav ul { gap: 14px; }
       nav ul li.hide-sm { display: none; }
-      header.hero { padding: 56px 0 40px; }
+      header.hero { padding: 54px 0 42px; }
       .hero-row { flex-direction: column; align-items: flex-start; gap: 22px; }
-      .avatar { width: 96px; height: 96px; font-size: 34px; }
+      .avatar { width: 92px; height: 92px; font-size: 32px; }
+      .tagline { font-size: 17px; }
+      .cards { grid-template-columns: 1fr; }
       .list li { grid-template-columns: 1fr; gap: 2px; }
+      .list .year { order: -1; }
+      section { padding: 44px 0; }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      nav, .links, .skip { display: none; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      section { padding: 18px 0; break-inside: avoid; }
+      .card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
+  <a class="skip" href="#main">Skip to content</a>
+
   <!-- ========== NAV ========== -->
-  <nav>
+  <nav id="nav">
     <div class="wrap">
-      <a class="brand" href="#">Ian Park</a> <!-- EDIT: your name -->
+      <a class="brand" href="#top">Ian Park</a> <!-- EDIT: your name -->
       <ul>
-        <li><a href='#about'>About</a><li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li class="hide-sm"><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#awards">Awards</a></li>
+        <li><a href="cv.pdf">CV</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
 
     <!-- ========== HERO ========== -->
-    <header class="hero">
+    <header class="hero" id="top">
       <div class="hero-row">
-        <!-- PHOTO: to use a photo, upload photo.jpg to the repo and replace
-             the "IP" below with:  <img src="photo.jpg" alt="Ian Park">  -->
+        <!-- PHOTO: to use a photo, upload photo.jpg next to this file and replace
+             the <div class="avatar">IP</div> line below with:
+             <div class="avatar"><img src="photo.jpg" alt="Ian Park"></div>  -->
         <div class="avatar">IP</div>
         <div>
-          <h1>Ian Park</h1> <!-- EDIT -->
+          <h1>Ian Park</h1>
           <!-- EDIT: one-line tagline -->
-          <p class="tagline">Harvard College &middot; Biomedical Engineering &middot </p>
+          <p class="tagline">
+            Harvard College <span class="sep">&middot;</span> Biomedical Engineering &amp; the Classics
+          </p>
           <div class="links">
-            <!-- EDIT: links. Delete any you don't want. -->
+            <!-- EDIT: links. Delete any you don't use. -->
             <a class="primary" href="mailto:ispark@college.harvard.edu">Email</a>
+            <a href="cv.pdf">CV</a>
+            <a href="https://github.com/iansjpark">GitHub</a>
+            <!-- CHECK: add these once you have them, or delete
+            <a href="https://scholar.google.com/citations?user=XXXX">Google&nbsp;Scholar</a>
+            <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
+            <a href="https://www.linkedin.com/in/XXXX">LinkedIn</a>
+            -->
           </div>
         </div>
       </div>
     </header>
 
     <!-- ========== ABOUT ========== -->
-    <section id="about" class="about">
+    <section id="about" class="about reveal">
       <h2>About</h2>
+      <p class="lede">
+        I'm an undergraduate at Harvard College studying Biomedical Engineering and the Classics.
+      </p>
       <p>
-        I'm an undergraduate at Harvard College studying Biomedical Engineering and the Classics. I am interested 
-        in the intersection with immunology and structural biology, combining protein engineering with biochemical techniques to 
-        discover potential therapeutic molecules. I am also interested in ancient Greek religion, particularly in the 
-        interface between archaeology and philology. 
+        My research sits at the intersection of immunology and structural biology. I use protein
+        engineering alongside biochemical techniques to understand how antibodies recognize divergent
+        antigens, and to find molecules that might eventually be therapeutic. Most of that work happens
+        in the <a href="https://www.ragoninstitute.org/">Schmidt Lab</a> at the Ragon Institute, where
+        I study human antibody responses to divergent influenzas and characterize natural product peptides.
+      </p>
+      <p>
+        I also study ancient Greek religion, particularly the interface between archaeology and
+        philology &mdash; the places where material evidence and text disagree are usually the
+        interesting ones. Away from both, I collect used books, mostly for other people's marginalia.
       </p>
     </section>
 
     <!-- ========== RESEARCH ========== -->
-    <section id="research">
+    <!-- CHECK: verify lab names, PIs, dates and descriptions below before publishing. -->
+    <section id="research" class="reveal">
       <h2>Research</h2>
 
-      <!-- ----- Project (copy this whole <article> block to add another) ----- -->
+      <!-- ----- Position (copy this whole <article> block to add another) ----- -->
       <article class="entry">
-        <h3>NanoShear: Shear-Activated Lysis of Pulmonary Embolism</h3>
-        <div class="meta">ES53 Final Project &middot; December 2025 </div>
+        <h3>Human antibody responses to divergent influenza</h3>
+        <div class="meta">
+          <span class="where">Schmidt Lab</span> &middot; Ragon Institute of MGH, MIT and Harvard
+          &middot; Harvard Medical School &middot; 2026&ndash;present <!-- CHECK: start date -->
+        </div>
         <p>
-          For our final project in ES53, we developed an implantable device to prevent pulmonary embolisms in identified patients of high risk. 
-          We used Autodesk Fusion 360 for 3D renderings of the model and consulted medical professionals to gain their insight into this 
-          significant problem affecting approximately 600,000 Americans annually. 
+          I characterize human antibodies elicited against H17, a bat-derived influenza A subtype
+          that sits far outside the antigenic space of circulating human strains. The question
+          underneath the work: how far can the human B cell repertoire reach across that distance,
+          and what structural features let a given antibody make the jump?
+        </p>
+        <p>
+          In parallel, I work on ribosomally synthesized and post-translationally modified peptides
+          (RiPPs) &mdash; expressing graspetides and borosins and verifying their modifications by
+          mass spectrometry.
         </p>
         <div class="tags">
-          <span>Bioengineering</span><span>Medicine</span><span>Prototyping</span> 
+          <span>Antibody engineering</span><span>Influenza</span><span>Structural biology</span><span>Mass spectrometry</span>
         </div>
       </article>
 
-      <!-- ----- Project ----- -->
+      <!-- ----- Position ----- -->
       <article class="entry">
-        <h3>A MATLAB Representation of Nuclear Fission</h3>
-        <div class="meta">Chemistry 10 Final Project &middot; December 2024 </div>
+        <h3>Reversible capture chemistry for extracellular vesicle isolation</h3>
+        <div class="meta">
+          <span class="where">Walt Lab</span> &middot; Wyss Institute &amp; Brigham and Women's Hospital
+          &middot; PRISE Fellow, Summer 2025 <!-- CHECK: year -->
+        </div>
         <p>
-          For my final project in Chemistry 10, I modeled a Soviet-era RBMK reactor using MATLAB and recreated the 
-          environment which led to the Chernobyl disaster, including accurate modeling of the reactor architecture
-          in addition to the chain of events which led to the uncontrolled fission event. 
+          I developed a desthiobiotin-based method for extracting extracellular vesicles (EVs) under
+          conditions mild enough to release them intact, aimed at EV-based cancer diagnostics where
+          downstream analysis depends on the vesicle surviving the pull-down. I designed and ran the
+          project independently.
         </p>
         <div class="tags">
-          <span>Nuclear Physics</span><span>MATLAB</span>
+          <span>Extracellular vesicles</span><span>Diagnostics</span><span>Assay development</span>
         </div>
       </article>
 
+      <!-- ----- Position ----- -->
       <article class="entry">
-        <h3>Engineered Living Bone Materials for in situ Infection-Responsive Osteomyelitis Treatment</h3>
-        <div class="meta">BE 125 Final Project &middot; December 2025 </div>
+        <h3>Id1-dependent liver inflammation in NAFLD/NASH</h3>
+        <div class="meta">
+          <span class="where">Benezra Lab</span> &middot; Memorial Sloan Kettering Cancer Center
+          &middot; STEP-UP Intern, Summer 2024
+        </div>
         <p>
-          For our final project in BE 125, we designed an in situ treatment for osteomyelitis (OM) via an engineered living 
-          material (ELM) and genetically-modified E. coli which produced the antibiotic daptomycin, to prevent the necessity of 
-          amputation in severe OM cases. 
+          I investigated the role of Id1 in driving hepatic inflammation across the progression from
+          fatty liver disease to steatohepatitis, and presented the work at the CSHL STEP-UP symposium.
         </p>
         <div class="tags">
-          <span>Bioengineering</span><span>Medicine</span>
+          <span>Cancer biology</span><span>Liver disease</span>
         </div>
       </article>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <!-- ----- Project (copy this whole <article> to add another) ----- -->
+        <article class="card">
+          <h3>Bike Theft in Cambridge</h3>
+          <div class="meta">Needs-finding and systems design &middot; ES 55, 2026</div>
+          <p>
+            A human-centered study of the system around bike security in Cambridge &mdash; where
+            people park, how they lock, how and when thefts happen, and what happens to a bike once
+            it's gone. We interviewed students, bike shops, and campus and city police to find where
+            the system actually fails before designing anything. The resulting concept pairs a lock
+            designed in CAD with a systems-side intervention around police bike registries.
+          </p>
+          <div class="tags"><span>Human-centered design</span><span>Needs-finding</span><span>CAD</span></div>
+        </article>
+
+        <!-- ----- Project ----- -->
+        <article class="card">
+          <h3>NanoShear</h3>
+          <div class="meta">Shear-activated lysis of pulmonary embolism &middot; ES 53, 2025</div>
+          <p>
+            An implantable device to prevent pulmonary embolism in high-risk patients &mdash; a
+            condition affecting roughly 600,000 Americans a year. We modeled the device in Fusion 360
+            and refined the concept with input from clinicians.
+          </p>
+          <div class="tags"><span>Bioengineering</span><span>Prototyping</span></div>
+        </article>
+
+        <!-- ----- Project ----- -->
+        <article class="card">
+          <h3>Engineered Living Bone Materials</h3>
+          <div class="meta">Infection-responsive osteomyelitis treatment &middot; BE 125, 2025</div>
+          <p>
+            An <i>in situ</i> treatment for osteomyelitis built from an engineered living material
+            carrying genetically modified <i>E.&nbsp;coli</i> that produce daptomycin on demand &mdash;
+            with the goal of avoiding amputation in severe cases.
+          </p>
+          <div class="tags"><span>Synthetic biology</span><span>Biomaterials</span></div>
+        </article>
+
+        <!-- ----- Project ----- -->
+        <article class="card">
+          <h3>Modeling Nuclear Fission in MATLAB</h3>
+          <div class="meta">RBMK reactor simulation &middot; Chemistry 10, 2024</div>
+          <p>
+            A MATLAB model of a Soviet-era RBMK reactor reconstructing the conditions behind the
+            Chernobyl disaster, including reactor architecture and the chain of events that produced
+            the uncontrolled fission event.
+          </p>
+          <div class="tags"><span>Nuclear physics</span><span>MATLAB</span></div>
+        </article>
+
+        <!-- ----- Project ----- -->
+        <article class="card">
+          <h3>Solar Supercomplication</h3>
+          <div class="meta">Portable grand-complication sundial &middot; Personal project</div>
+          <p>
+            An ongoing design project: a pocket sundial that packs a grand complication's worth of
+            astronomical indications into something you can carry, drawn up as a full CAD model and
+            technical drawing set.
+          </p>
+          <div class="tags"><span>Mechanical design</span><span>CAD</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== PRESENTATIONS ========== -->
+    <!-- EDIT: add publications here as they appear. Bold your own name with <span class="me">. -->
+    <section id="presentations" class="reveal">
+      <h2>Presentations</h2>
+      <ul class="list">
+        <li>
+          <span class="year">2024</span>
+          <span>
+            <span class="title">Id1-dependent liver inflammation in NAFLD/NASH</span>
+            <div class="sub"><span class="me">I. Park</span> &middot; CSHL STEP-UP Symposium, Cold Spring Harbor Laboratory</div>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== AWARDS ========== -->
+    <section id="awards" class="reveal">
+      <h2>Awards &amp; Fellowships</h2>
+      <ul class="list">
+        <li>
+          <span class="year">2025</span> <!-- CHECK: year -->
+          <span>
+            <span class="title">PRISE Fellow</span>
+            <div class="sub">Program for Research in Science and Engineering &middot; Harvard College</div>
+          </span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <span>
+            <span class="title">STEP-UP Research Intern</span>
+            <div class="sub">NIH / NIDDK Short-Term Research Experience for Underrepresented Persons</div> <!-- CHECK: which NIH institute -->
+          </span>
+        </li>
+      </ul>
     </section>
 
   </main>
@@ -263,10 +511,51 @@
   <!-- ========== FOOTER ========== -->
   <footer>
     <div class="wrap">
-      <span>&copy; 2026 Ian Park</span> <!-- EDIT -->
+      <span>&copy; <span id="year">2026</span> Ian Park</span>
       <span><a href="mailto:ispark@college.harvard.edu">ispark@college.harvard.edu</a></span>
     </div>
   </footer>
+
+  <script>
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hairline under nav once scrolled
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal sections on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('in'));
+    }
+
+    // Highlight the nav link for the section in view
+    const navLinks = [...document.querySelectorAll('nav ul a[href^="#"]')];
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          navLinks.forEach((a) =>
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)
+          );
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach((s) => spy.observe(s));
+    }
+  </script>
 
 </body>
 </html>
